@@ -4,7 +4,10 @@ const fs = require('fs');
 const QRCode = require('qrcode');
 const { Jimp } = require('jimp');
 const ffmpeg = require('fluent-ffmpeg');
-const ffmpegPath = require('@ffmpeg-installer/ffmpeg').path;
+const ffmpegInstaller = require('@ffmpeg-installer/ffmpeg');
+// ffmpeg.exe is a native binary and cannot be spawned from inside app.asar.
+// After packaging it lives in app.asar.unpacked (see asarUnpack in package.json).
+const ffmpegPath = ffmpegInstaller.path.replace('app.asar', 'app.asar.unpacked');
 ffmpeg.setFfmpegPath(ffmpegPath);
 
 // Directly require the image processing module

@@ -41,7 +41,8 @@
     ],
     "asarUnpack": [
       "**/node_modules/pngquant-bin/**/*",
-      "**/node_modules/bin-wrapper/**/*"
+      "**/node_modules/bin-wrapper/**/*",
+      "**/node_modules/@ffmpeg-installer/**/*"
     ],
     "directories": {
       "output": "dist"
